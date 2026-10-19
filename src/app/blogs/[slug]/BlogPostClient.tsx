@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useParams } from "next/navigation";
 import {
   Calendar,
@@ -13,6 +13,8 @@ import {
   Copy,
   Check,
   X,
+  ChevronLeft,
+  ChevronRight,
   // MessageCircle,
 } from "lucide-react";
 import { getBlogBySlug } from "@@/data/blogs";
@@ -23,10 +25,12 @@ import Image from "next/image";
 
 export default function BlogPostClient({ slug_ }: { slug_?: string | null }) {
   const [copied, setCopied] = useState(false);
-  const [lightboxImage, setLightboxImage] = useState<{
-    src: string;
-    alt: string;
+  const [lightbox, setLightbox] = useState<{
+    images: { src: string; alt: string }[];
+    index: number;
   } | null>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const touchStartX = useRef<number | null>(null);
   const params = useParams();
   const slug = params?.slug || slug_ || "";
 
@@ -71,20 +75,39 @@ export default function BlogPostClient({ slug_ }: { slug_?: string | null }) {
     );
   };
 
+  function moveLightbox(direction: number) {
+    setLightbox((current) => {
+      if (!current || current.images.length < 2) {
+        return current;
+      }
+
+      return {
+        ...current,
+        index:
+          (current.index + direction + current.images.length) %
+          current.images.length,
+      };
+    });
+  }
+
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setLightboxImage(null);
+        setLightbox(null);
+      } else if (event.key === "ArrowLeft") {
+        moveLightbox(-1);
+      } else if (event.key === "ArrowRight") {
+        moveLightbox(1);
       }
     };
 
     window.addEventListener("keydown", handleKeyDown);
 
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
+  }, [lightbox]);
 
   useEffect(() => {
-    if (!lightboxImage) {
+    if (!lightbox) {
       return;
     }
 
@@ -94,7 +117,7 @@ export default function BlogPostClient({ slug_ }: { slug_?: string | null }) {
     return () => {
       document.body.style.overflow = originalOverflow;
     };
-  }, [lightboxImage]);
+  }, [lightbox]);
 
   const normalizeImageSrc = (src: string) => {
     try {
@@ -105,7 +128,10 @@ export default function BlogPostClient({ slug_ }: { slug_?: string | null }) {
   };
 
   const openLightbox = (src: string, alt: string) => {
-    setLightboxImage({ src: normalizeImageSrc(src), alt });
+    setLightbox({
+      images: [{ src: normalizeImageSrc(src), alt }],
+      index: 0,
+    });
   };
 
   const handleContentImageClick = (event: React.MouseEvent<HTMLDivElement>) => {
@@ -116,7 +142,37 @@ export default function BlogPostClient({ slug_ }: { slug_?: string | null }) {
       return;
     }
 
-    openLightbox(imageElement.src, imageElement.alt || blog?.title || "Image");
+    const gallery = imageElement.closest(".story-gallery");
+    const images = Array.from(
+      gallery?.querySelectorAll("img") ??
+        contentRef.current?.querySelectorAll("img") ??
+        [],
+    ).map((image) => ({
+      src: normalizeImageSrc(image.src),
+      alt: image.alt || blog?.title || "Image",
+    }));
+    const index = images.findIndex(
+      (image) => image.src === normalizeImageSrc(imageElement.src),
+    );
+
+    setLightbox({ images, index: index >= 0 ? index : 0 });
+  };
+
+  const handleTouchStart = (event: React.TouchEvent<HTMLDivElement>) => {
+    touchStartX.current = event.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (event: React.TouchEvent<HTMLDivElement>) => {
+    if (touchStartX.current === null) {
+      return;
+    }
+
+    const distance = event.changedTouches[0].clientX - touchStartX.current;
+    touchStartX.current = null;
+
+    if (Math.abs(distance) >= 50) {
+      moveLightbox(distance > 0 ? -1 : 1);
+    }
   };
 
   // const shareOnTelegram = () => {
@@ -269,6 +325,7 @@ export default function BlogPostClient({ slug_ }: { slug_?: string | null }) {
               <div
                 dangerouslySetInnerHTML={{ __html: blog.content }}
                 className="blog-content"
+                ref={contentRef}
                 onClick={handleContentImageClick}
               />
               <BlogInteractions slug={blog.slug} />
@@ -276,13 +333,15 @@ export default function BlogPostClient({ slug_ }: { slug_?: string | null }) {
           </div>
         </div>
 
-        {lightboxImage && (
+        {lightbox && (
           <div
             className="fixed inset-0 z-50 flex items-center justify-center bg-transparent p-2 backdrop-blur-sm sm:p-4"
             role="dialog"
             aria-modal="true"
-            aria-label={lightboxImage.alt}
-            onClick={() => setLightboxImage(null)}
+            aria-label={lightbox.images[lightbox.index].alt}
+            onClick={() => setLightbox(null)}
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
           >
             <div
               className="relative flex h-full w-full items-center justify-center"
@@ -290,16 +349,40 @@ export default function BlogPostClient({ slug_ }: { slug_?: string | null }) {
             >
               <button
                 type="button"
-                onClick={() => setLightboxImage(null)}
+                onClick={() => setLightbox(null)}
                 className="absolute right-2 top-2 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-[rgb(var(--card-border))] bg-[rgb(var(--background))]/85 text-[rgb(var(--foreground))] shadow-lg transition-colors hover:bg-[rgb(var(--background))]"
                 aria-label="Close image viewer"
               >
                 <X className="h-5 w-5" />
               </button>
 
+              {lightbox.images.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => moveLightbox(-1)}
+                    className="absolute left-2 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[rgb(var(--card-border))] bg-[rgb(var(--background))]/85 text-[rgb(var(--foreground))] shadow-lg transition-colors hover:bg-[rgb(var(--background))]"
+                    aria-label="Previous image"
+                  >
+                    <ChevronLeft className="h-5 w-5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => moveLightbox(1)}
+                    className="absolute right-2 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[rgb(var(--card-border))] bg-[rgb(var(--background))]/85 text-[rgb(var(--foreground))] shadow-lg transition-colors hover:bg-[rgb(var(--background))]"
+                    aria-label="Next image"
+                  >
+                    <ChevronRight className="h-5 w-5" />
+                  </button>
+                  <span className="absolute bottom-3 left-1/2 z-10 -translate-x-1/2 rounded-full bg-[rgb(var(--background))]/85 px-3 py-1 text-xs text-[rgb(var(--foreground))]">
+                    {lightbox.index + 1} / {lightbox.images.length}
+                  </span>
+                </>
+              )}
+
               <Image
-                src={lightboxImage.src}
-                alt={lightboxImage.alt}
+                src={lightbox.images[lightbox.index].src}
+                alt={lightbox.images[lightbox.index].alt}
                 width={2400}
                 height={1800}
                 className="max-h-[calc(100vh-1rem)] max-w-[calc(100vw-1rem)] object-contain sm:max-h-[calc(100vh-2rem)] sm:max-w-[calc(100vw-2rem)]"
