@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import "katex/dist/katex.min.css";
 import { getBlogBySlug } from "@@/data/blogs";
 import BlogPostClient from "./BlogPostClient";
 
@@ -20,6 +21,8 @@ export async function generateMetadata({
   const image = blog.image || "/zigla.png";
 
   return {
+    metadataBase: new URL("https://ziglacity.tech"),
+    alternates: { canonical: `/blogs/${blog.slug}` },
     title: `${blog.title} | Zigla City`,
     description: blog.excerpt,
     openGraph: {

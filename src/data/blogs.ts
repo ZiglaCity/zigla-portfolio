@@ -1,4 +1,7 @@
+import { timeAndIdentityBlog } from "./time-and-identity";
+
 export const blogs = [
+  timeAndIdentityBlog,
   {
     id: 1,
     slug: "the-real-me",
