@@ -3576,24 +3576,15 @@ function recurse() {
           <h3>Final UI Gallery</h3>
           <p>Here’s the finished Nadia UI in its most important surfaces — the landing page, dashboard, and notifications page.</p>
 
-          <div class="story-gallery">
-            <figure class="story-gallery-item">
+          <figure class="story-album">
+            <div class="story-album-grid">
               <img src="/assets/blogs/nadia-landing.png" alt="Nadia landing page final UI" loading="lazy" />
-              <figcaption>Landing Experience</figcaption>
-            </figure>
-            <figure class="story-gallery-item">
               <img src="/assets/blogs/nadia-dashboard.png" alt="Nadia dashboard final UI" loading="lazy" />
-              <figcaption>Dashboard Overview</figcaption>
-            </figure>
-            <figure class="story-gallery-item">
               <img src="/assets/blogs/nadia-notifications.png" alt="Nadia notifications page final UI" loading="lazy" />
-              <figcaption>Smart Notifications</figcaption>
-            </figure>
-            <figure class="story-gallery-item story-gallery-item--mobile">
               <img src="/assets/blogs/nadia-mobile.png" alt="Nadia mobile final UI" loading="lazy" />
-              <figcaption>Mobile Experience</figcaption>
-            </figure>
-          </div>
+            </div>
+            <figcaption>The finished Nadia UI: the landing experience, dashboard overview, smart notifications and mobile view.</figcaption>
+          </figure>
           
           <h2>Hackathon Food Review (Very Important)</h2>
           <p>Overall?</p>
@@ -3966,20 +3957,14 @@ function recurse() {
         <p>That was a tutorial level. 😭</p>
         <p>He had already been playing since 2022.</p>
         <p>I started in 2024.</p>
-        <div class="story-gallery story-gallery--chess">
-          <figure class="story-gallery-item">
+        <figure class="story-album">
+          <div class="story-album-grid">
             <img src="/assets/blogs/friendship-first-chess-game.png" alt="The first chess game between ZiglaCity and Isaac Newton" loading="lazy" />
-            <figcaption>The first board-game experiment</figcaption>
-          </figure>
-          <figure class="story-gallery-item">
             <img src="/assets/blogs/friendship-early-chess-matches.png" alt="A set of early chess games between ZiglaCity and Isaac Newton" loading="lazy" />
-            <figcaption>The rematches began</figcaption>
-          </figure>
-          <figure class="story-gallery-item story-gallery-item--portrait">
             <img src="/assets/blogs/friendship-chess-rating.png" alt="ZiglaCity chess profile showing a 1800-plus rating" loading="lazy" />
-            <figcaption>From 300 to around 1800</figcaption>
-          </figure>
-        </div>
+          </div>
+          <figcaption>The first board-game experiment, the rematches that followed, and the climb from 300 to around 1800.</figcaption>
+        </figure>
         <p>And somehow, despite the enormous rating gap, our chess history became one of the funniest parts of the friendship.</p>
         <p>My first board-game experience was actually against him.</p>
         <p>And somehow, I won <strong>2-0</strong>.</p>
@@ -4206,16 +4191,13 @@ function recurse() {
         <p>We've competed.</p>
         <p>We've learned.</p>
         <p>And somehow, through all of that, we've remained friends.</p>
-        <div class="story-gallery story-gallery--memories">
-          <figure class="story-gallery-item">
+        <figure class="story-album">
+          <div class="story-album-grid">
             <img src="/assets/blogs/friendship-dsa-cup-award.jpeg" alt="ZiglaCity and Isaac Newton posing with their DSA Cup award" loading="lazy" />
-            <figcaption>A win worth documenting</figcaption>
-          </figure>
-          <figure class="story-gallery-item story-gallery-item--portrait">
             <img src="/assets/blogs/friendship-photo.png" alt="ZiglaCity and Newton smiling together outdoors" loading="lazy" />
-            <figcaption>Just two friends, after all the competition</figcaption>
-          </figure>
-        </div>
+          </div>
+          <figcaption>A win worth documenting, and just two friends after all the competition.</figcaption>
+        </figure>
         <p>That's the part that matters most to me.</p>
         <p>Because this isn't really a story about <strong>beating Newton</strong>.</p>
         <p>It's not even really a story about <strong>catching up to Newton</strong>.</p>
@@ -4308,6 +4290,135 @@ function recurse() {
         <p>And I'll probably solve it.</p>
         <p>Or at least try.</p>
         <p>Because apparently, that's what we do. 👽🫡</p>
+      </article>
+    `,
+  },
+  {
+    id: 50,
+    slug: "2026-recap-did-i-actually-stop-warming-up",
+    title: "2026 Recap: Did I Actually Stop Warming Up?",
+    date: "December 31, 2026",
+    image: "/assets/blogs/2026-recap/recap-cover.png",
+    tags: ["Life", "Personal", "Growth", "Career", "Tech", "2026 Plan"],
+    excerpt:
+      "Six goals, one job, a lot of contests and way too much screen time. Here's how 2026 actually went.",
+    readTime: "6 min read",
+    content: `
+      <article class="story-post">
+        <p class="blog-lead">On January 1st I sat down and wrote a whole manifesto called <a href="/blogs/2026-plan-no-more-warming-up">No More Warming Up</a>. Six goals. I said 2026 was about becoming "undeniable." I just read it again and charlie, who gave that guy a keyboard 😭</p>
+        <p>Anyway, the year is over. Let me tell you what actually happened.</p>
+
+        <h2>I started hot</h2>
+        <p>January was mad. I got my first paid software job at AgbeyTech, and they handed me three systems for three different businesses. I finished the first one in 5 days. Then the money came, and I went weeks without calling my dad for transport. I still think about that one.</p>
+        <p>That same month I was meeting the boys about a DSA club. First meeting was January 5th, by the 16th we had everything planned, and on January 17th we launched. So picture my evenings. Lectures till 7:30, A2SV running at the same time, then teaching DSA till 10. Don't ask me when I was sleeping.</p>
+        <figure class="story-album">
+          <div class="story-album-grid">
+            <img src="/assets/blogs/2026-recap/dsa-club/dsa-club-launch-poster.jpg" alt="Poster for the DSA Club launch" loading="lazy" />
+            <img src="/assets/blogs/2026-recap/dsa-club/club-friends-outdoors-01.jpg" alt="Two friends from the DSA Club together outside" loading="lazy" />
+            <img src="/assets/blogs/2026-recap/dsa-club/club-friends-outdoors-02.jpg" alt="DSA Club friends posing together outside" loading="lazy" />
+            <img src="/assets/blogs/2026-recap/dsa-club/club-friends-outdoors-03.jpg" alt="Two DSA Club members posing after an event" loading="lazy" />
+          </div>
+          <figcaption>The DSA Club launch, our meeting space, and time with the friends who built it together.</figcaption>
+        </figure>
+        <p>And the contests! A2SV had moved me to their remote group, so now I was fighting people from all over Africa. I came 4th in one, 5th in another, 10th in another, and one time they named me top contest performer.</p>
+
+        <figure class="story-album">
+          <div class="story-album-grid">
+            <img src="/assets/blogs/2026-recap/contest-4th-place.png" alt="A2SV remote contest standings showing ZiglaCity in 4th place" loading="lazy" />
+            <img src="/assets/blogs/2026-recap/contest-5th-place.png" alt="A2SV remote contest standings showing ZiglaCity in 5th place" loading="lazy" />
+            <img src="/assets/blogs/2026-recap/contest-10th-place.png" alt="A2SV remote contest standings showing ZiglaCity in 10th place" loading="lazy" />
+            <img src="/assets/blogs/2026-recap/top-contest-performer.jpg" alt="ZiglaCity named top contest performer" loading="lazy" />
+          </div>
+          <figcaption>A few receipts from the A2SV remote contests.</figcaption>
+        </figure>
+
+        <p>There were some shaky ones too. You won't be seeing those screenshots 😂</p>
+        <p>But the best part? The friends. I made friends from all over the continent, and we still keep in touch.</p>
+        <p>I still remember all those game nights. Even after our last contest, we stayed on the call for more than 5 hours. Just talking, playing games, having fun. Five hours, charlie.</p>
+        <p>I don't want to brag, but I won the A2SV Mini Tournament in chess. It wasn't even close. Abel, on the other hand, always won Skribbl. Every single time.</p>
+        <p>Abel, Ahmed, Irene, Jeal, Alessandro, Simon, Obsa, Ruhama and many others, shout out to all of you 🫡</p>
+        <p>Oh, and in February I tried being an extrovert. It lasted three weeks. <a href="/blogs/i-tried-being-an-extrovert">You can read about it</a>, I don't want to talk about it.</p>
+
+        <h2>Then May came</h2>
+        <p>My first ever in-person hackathon. I was late on both days. We were building this thing called Project Nadia, and with 30 minutes to the presentation we hadn't even run npm install. Somehow we still presented. They never announced the winners, so as far as I'm concerned, <a href="/blogs/my-first-ever-in-person-hackathon-experience-and-why-we-definitely-shouldve-won">we won</a>.</p>
+        <figure class="story-album">
+          <div class="story-album-grid">
+          <img src="/assets/blogs/project-nadia-hackathon/team-coding-together.jpg" alt="Project Nadia teammates working together during the hackathon" loading="lazy" />
+            <img src="/assets/blogs/project-nadia-hackathon/team-at-computers.jpg" alt="The Project Nadia team posing together at their computers" loading="lazy" />
+            <img src="/assets/blogs/project-nadia-hackathon/hackathon-team-photo.jpg" alt="Three Project Nadia teammates smiling at their laptops" loading="lazy" />
+            <img src="/assets/blogs/project-nadia-hackathon/project-presentation.jpg" alt="A Project Nadia teammate presenting the project to the room" loading="lazy" />
+          </div>
+          <figcaption>Project Nadia: late arrivals, no npm install, and somehow still a presentation.</figcaption>
+        </figure>
+        <p>Around June 30th the boys and I organised our own competitive programming hackathon. I had already planned to compete. Then they told me:</p>
+        <blockquote>"Nah, you're a DSA teacher. How would the boys feel if they see you participating?"</blockquote>
+        <p>So I helped organise it and watched other people solve the problems. Pain.</p>
+        <figure class="story-album">
+          <div class="story-album-grid">
+          <img src="/assets/blogs/2026-recap/dsa-club/contest-trophy-presentation.png" alt="Contest winners posing with the DSA trophy" loading="lazy" />
+          <img src="/assets/blogs/2026-recap/dsa-club/dsa-club-meeting-room.png" alt="Contest participants working in the DSA Club meeting room" loading="lazy" />
+          <img src="/assets/blogs/2026-recap/dsa-club/contest-team-collaboration.png" alt="Contest participants collaborating around a laptop" loading="lazy" />
+          <img src="/assets/blogs/2026-recap/dsa-club/contest-pair-programming.png" alt="Contest participant solving a problem on a laptop" loading="lazy" />
+          <img src="/assets/blogs/2026-recap/dsa-club/contest-students-solving.png" alt="Two students working through contest problems together" loading="lazy" />
+          <img src="/assets/blogs/2026-recap/dsa-club/contest-room-overview.png" alt="The room filled with students during the DSA contest" loading="lazy" />
+          <img src="/assets/blogs/2026-recap/dsa-club/contest-participants-group.png" alt="DSA Club contest participants gathered for a group photo" loading="lazy" />
+          <img src="/assets/blogs/2026-recap/dsa-club/dsa-cup-award-photo.png" alt="DSA Cup winners holding the trophy" loading="lazy" />
+          <img src="/assets/blogs/2026-recap/dsa-club/dsa-cup-presentation.png" alt="DSA Cup presentation during a club event" loading="lazy" />
+          <img src="/assets/blogs/2026-recap/dsa-club/dsa-club-team-trophy-01.png" alt="DSA Club members standing with their trophy after an event" loading="lazy" />
+          </div>
+          <figcaption>Contest day: the teams, the room, the problem-solving, and the moments worth keeping.</figcaption>
+        </figure>
+        <p>In July a girl smiled at me at a bus stop and I ended up <a href="/blogs/the-confidence-bug-i-didnt-mean-to-install">writing a whole post about it</a>. In August I finally wrote about <a href="/blogs/the-friend-who-pushed-me-to-my-absolute-limits">Newton</a>. He's going to bring it up forever.</p>
+
+        <h2>Where it slowed down</h2>
+        <p>At some point A2SV ended the remote education program. The organization is still there, but the classes and the contests were gone, and I just kind of stopped. I did a few LeetCode contests here and there. I'm at about 1664 now, around top 17%. January me wanted top 5% and Expert on Codeforces. Sorry bro.</p>
+        <p>Then I tried Goldman Sachs. I walked in with my LeetCode brain and they gave me a bunch of files and an AI to work with. And your boy started opening the files one by one. Reading. With his own two eyes. The AI was sitting right there 😭</p>
+        <p>I failed it badly. And Bloomberg, I never even got the link.</p>
+
+        <h2>My phone won</h2>
+        <p>Okay, confession time. The last part of this year, I was on my phone way too much. The screen time was crazy. I'd pick it up and just scroll, and scroll, and scroll. I barely even answer calls, so what was I doing on the thing all day?</p>
+        <p>Last year I wrote a post about <a href="/blogs/10-minute-break-lie">10-minute breaks that aren't 10 minutes</a>. I thought I was being funny. I was predicting the future.</p>
+        <p>And somehow school survived. I'm in final year now and the grades held. I don't know how, and I'm not going to ask questions.</p>
+
+        <h2>Your boy is off the market</h2>
+        <p>So there's this girl I've been talking to for over 7 years. Seven! On October 20th we finally gave it a chance and made it official. I have a girlfriend 😭</p>
+        <p>She's Asian, and that's all you're getting for now. She's getting her own blog post soon.</p>
+
+        <h2>Meanwhile, I was building</h2>
+        <p>I built a full management system for a veterinary hospital in Accra, two branches, by myself. <a href="https://enzypher.app" target="_blank" rel="noopener noreferrer">Enzypher</a> got its own domain and it's in open beta, so you can go and try it. As I'm writing this, the end-to-end encryption still isn't in, and I've been promising that one since last December. It's next. Images too. After my image processing class I started writing image encryption algorithms from scratch, so you can guess where that's heading 👀</p>
+        <p>Some things on the plan never happened. I was supposed to publish a Python library, and the only idea I came up with was something NumPy already does really well. I was also supposed to build my own programming language. I thought about how long that would take, and how many people would use it, and I closed the tab. RAG went the same way. I read about it, saw the limitations and left it.</p>
+        <p>What I did get good at is working with AI. I can sit down with an idea and get it to build what I actually asked for, most of the time. The other times I'm begging it to leave one file alone.</p>
+        <p>And typing. The goal was 150 words per minute and I hit 162! On ten words. On a full minute I'm still at 129. If anybody asks, it's 162.</p>
+        <p>Then in December I went out with Stephen to market <a href="https://npquestlabs.com" target="_blank" rel="noopener noreferrer">NPQuest Labs</a>, the software company we started. Stephen is the CEO and co-founder, and he's been my best friend since SHS 1. After we completed, he went straight to university and I stayed home that year and taught. So now he's done with school, I'm in final year, and he's my TA. My own classmate 😭</p>
+        <p>Anyway, there I was, outside, talking to people I don't know. After everything I said in February.</p>
+        <figure class="story-album">
+          <div class="story-album-grid">
+          <img src="/assets/blogs/2026-recap/npquest-labs/npquest-labs-homepage.png" alt="NPQuest Labs homepage" loading="lazy" />
+          <img src="/assets/blogs/2026-recap/npquest-labs/npquest-team-work-session.webp" alt="NPQuest Labs team working together around a table" loading="lazy" />
+          <img src="/assets/blogs/2026-recap/npquest-labs/npquest-hackathon-founder.webp" alt="ZiglaCity at an NPQuest Labs hackathon" loading="lazy" />
+          <img src="/assets/blogs/2026-recap/npquest-labs/founders-at-computer-science-department.png" alt="Stephen and ZiglaCity outside the Computer Science department" loading="lazy" />
+          </div>
+          <figcaption>From campus friends to co-founders: a few moments from building and representing NPQuest Labs.</figcaption>
+        </figure>
+
+        <h2>So how did we do?</h2>
+        <table class="status-table">
+          <thead>
+            <tr><th>The plan</th><th>What happened</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Typing, 150 WPM</td><td>Half. 129, or 162 if you're my friend</td></tr>
+            <tr><td>Advanced software engineer</td><td>Pass</td></tr>
+            <tr><td>Codeforces Expert, LeetCode top 5%</td><td>Miss</td></tr>
+            <tr><td>Advanced AI</td><td>Pass</td></tr>
+            <tr><td>Projects</td><td>Pass, Enzypher carried</td></tr>
+            <tr><td>International internship and a paid job</td><td>Half. I got the job</td></tr>
+          </tbody>
+        </table>
+        <p>I'm calling it a success. I got paid, I taught people, I put something online that anybody can use, and I had a lot of fun with the boys.</p>
+        <p>Next year I want to learn C, practise those AI interviews, finish Enzypher properly, finish school, and put this phone down. I'll write the full plan soon.</p>
+        <p>Somebody please hide the word "undeniable" from me.</p>
+        <p>— <em>Zigla City</em> 🖤</p>
       </article>
     `,
   },

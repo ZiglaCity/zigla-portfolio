@@ -119,6 +119,43 @@ export default function BlogPostClient({ slug_ }: { slug_?: string | null }) {
     };
   }, [lightbox]);
 
+  // Tag each photo album with its lead image's orientation so the CSS can
+  // choose a collage layout that doesn't crop a portrait photo into a banner.
+  useEffect(() => {
+    const grids = contentRef.current?.querySelectorAll<HTMLElement>(
+      ".story-album-grid",
+    );
+    if (!grids) {
+      return;
+    }
+
+    const cleanups: (() => void)[] = [];
+    grids.forEach((grid) => {
+      const lead = grid.querySelector("img");
+      if (!lead) {
+        return;
+      }
+
+      const applyOrientation = () => {
+        if (lead.naturalWidth && lead.naturalHeight) {
+          grid.dataset.lead =
+            lead.naturalHeight > lead.naturalWidth ? "portrait" : "landscape";
+        }
+      };
+
+      if (lead.complete) {
+        applyOrientation();
+      } else {
+        lead.addEventListener("load", applyOrientation, { once: true });
+        cleanups.push(() =>
+          lead.removeEventListener("load", applyOrientation),
+        );
+      }
+    });
+
+    return () => cleanups.forEach((cleanup) => cleanup());
+  }, [blog?.slug]);
+
   const normalizeImageSrc = (src: string) => {
     try {
       return new URL(src).pathname;
@@ -142,7 +179,7 @@ export default function BlogPostClient({ slug_ }: { slug_?: string | null }) {
       return;
     }
 
-    const gallery = imageElement.closest(".story-gallery");
+    const gallery = imageElement.closest(".story-album");
     const images = Array.from(
       gallery?.querySelectorAll("img") ??
         contentRef.current?.querySelectorAll("img") ??
